@@ -1,0 +1,72 @@
+# ============================================================
+# BiliBili AI Dubber — Python Dependencies
+# ============================================================
+# Install with:
+#   pip install -r requirements.txt
+#
+# For CUDA support, install PyTorch FIRST (see README.md):
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+# ============================================================
+
+# ── Core framework ───────────────────────────────────────────
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+librosa>=0.10.1
+pyyaml>=6.0
+
+# ── Progress & CLI ───────────────────────────────────────────
+rich>=13.7.0
+tqdm>=4.66.0
+
+# ── Transcription ────────────────────────────────────────────
+faster-whisper>=1.0.0
+# Optional: openai-whisper (slower but simpler)
+# openai-whisper>=20231117
+
+# ── Translation ──────────────────────────────────────────────
+transformers>=4.40.0
+sentencepiece>=0.2.0          # Required by NLLB tokenizer
+sacremoses>=0.1.1             # Required by MarianMT
+accelerate>=0.28.0            # For model loading optimizations
+protobuf>=4.25.0
+
+# ── TTS Engines ──────────────────────────────────────────────
+edge-tts>=6.1.12              # Microsoft Edge TTS (free, online)
+
+# XTTS-v2 (install separately for voice cloning):
+# pip install TTS>=0.22.0
+# Note: TTS package pulls in many dependencies (~2GB)
+
+# Kokoro TTS (fast local):
+# pip install kokoro>=0.9.2 misaki[en]>=0.9.2
+
+# gTTS fallback:
+gtts>=2.5.1
+
+# ── Audio processing ─────────────────────────────────────────
+pyrubberband>=0.3.0           # High-quality time-stretching
+                               # Requires: rubberband-cli system package
+
+# ── Video / FFmpeg wrapper ───────────────────────────────────
+# FFmpeg must be installed separately (see README)
+# ffmpeg-python is optional but useful for complex filters:
+# ffmpeg-python>=0.2.0
+
+# ── Web UI ───────────────────────────────────────────────────
+gradio>=4.31.0
+
+# ── Speaker diarization (optional, advanced) ─────────────────
+# pyannote.audio>=3.1.0
+# Note: requires accepting HuggingFace model license at:
+# https://huggingface.co/pyannote/speaker-diarization-3.1
+
+# ── Noise reduction (optional) ───────────────────────────────
+# noisereduce>=3.0.0
+
+# ── Requests (for LLM/Ollama translation) ───────────────────
+requests>=2.31.0
+
+# ── Dev tools (optional) ─────────────────────────────────────
+# ipython
+# jupyter
